@@ -5,7 +5,7 @@ export default function MovieLoader({ title }: { title: string }) {
         <section className="container mx-auto text-white">
           <span className="text-yellow-600">ONLINE STREAMING</span>
           <h2 className="text-[36px] font-bold mb-8">{title}</h2>
-          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-6 sm:px-0">
+          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:px-0">
             {/* 스켈레톤 */}
             <div className="animate-pulse">
               <div className="pt-[142%] bg-gray-200 rounded-md w-full"></div>

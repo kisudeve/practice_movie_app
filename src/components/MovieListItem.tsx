@@ -1,12 +1,21 @@
-import { star, thumbnail01 } from "../assets/movies/assets";
+import { star } from "../assets/movies/assets";
 
-export default function MovieListItem() {
+export default function MovieListItem({
+  title,
+  poster_path,
+  vote_average,
+  release_date,
+}: MovieType) {
   return (
     <>
       <div>
-        <img src={thumbnail01} alt="" className="rounded-md w-full" />
+        <img
+          src={`https://image.tmdb.org/t/p/w500/${poster_path}`}
+          alt={title}
+          className="rounded-md w-full"
+        />
         <div className="flex justify-between items-center font-bold mt-4 mb-2 text-lg">
-          <h4 className="line-clamp-1">superman</h4>
+          <h4 className="line-clamp-1">{title}</h4>
         </div>
         <div className="flex justify-between items-center text-sm text-gray-200">
           <div className="flex items-center gap-2 font-bold">
@@ -17,9 +26,9 @@ export default function MovieListItem() {
               height={18}
               className="object-contain"
             />
-            <span className="text-yellow-500">4.1</span>
+            <span className="text-yellow-500">{vote_average}</span>
           </div>
-          <span className="text-yellow-500 font-bold">2.1</span>
+          <span className="text-yellow-500 font-bold">{release_date}</span>
         </div>
       </div>
     </>
