@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import MovieLoaderCard from "./MovieCardLoader";
 import MovieListItem from "./MovieListItem";
 import { axiosInstance } from "../api/axios";
@@ -11,16 +11,16 @@ export default function MovieList({
   movie: string;
 }) {
   const [movies, setMovies] = useState<MovieType[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isPending, startTransition] = useTransition();
+
   useEffect(() => {
-    const fetchData = async () => {
+    startTransition(async () => {
       await new Promise((resolve) =>
         setTimeout(
           resolve,
           [2000, 4000, 6000, 8000][Math.floor(Math.random() * 4)]
         )
       );
-      setIsLoading(true);
       try {
         const {
           data: { results },
@@ -28,11 +28,8 @@ export default function MovieList({
         setMovies(results);
       } catch (e) {
         console.error(e);
-      } finally {
-        setIsLoading(false);
       }
-    };
-    fetchData();
+    });
   }, [movie]);
   return (
     <>
@@ -42,8 +39,8 @@ export default function MovieList({
           <h2 className="text-[36px] font-bold mb-8">{title}</h2>
           <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:px-0">
             {/* 아이템 1개 */}
-            {isLoading && <MovieLoaderCard />}
-            {!isLoading &&
+            {isPending && <MovieLoaderCard />}
+            {!isPending &&
               movies.map((movie) => (
                 <MovieListItem key={movie.id} {...movie} />
               ))}
